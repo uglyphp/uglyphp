@@ -1,0 +1,26 @@
+/**
+ * UglyPHP brand theme overrides.
+ * Palette taken from the logo: purple accent (#6D4AFF) + near-black ink (#0B1220).
+ */
+:root {
+  --vp-c-brand-1: #6D4AFF;
+  --vp-c-brand-2: #7d5cff;
+  --vp-c-brand-3: #8f72ff;
+  --vp-c-brand-soft: rgba(109, 74, 255, 0.14);
+
+  --vp-home-hero-name-color: #6D4AFF;
+}
+
+.dark {
+  --vp-c-brand-1: #a48cff;
+  --vp-c-brand-2: #9375ff;
+  --vp-c-brand-3: #8f72ff;
+  --vp-c-brand-soft: rgba(109, 74, 255, 0.18);
+
+  --vp-home-hero-name-color: #a48cff;
+}
+
+/* Let the mark sit cleanly in the hero without the default glow. */
+.VPHero .image-bg {
+  opacity: 0;
+}

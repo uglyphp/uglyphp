@@ -1,0 +1,14 @@
+includes:
+    - vendor/nunomaduro/larastan/extension.neon
+
+parameters:
+    paths:
+        - src
+        - tests
+    level: 8
+    tmpDir: build/phpstan
+    ignoreErrors:
+        # Pest binds $this to the TestCase at runtime; static analysis cannot see it.
+        - '#Access to an undefined property Pest\\PendingCalls\\TestCall::\$app#'
+        - '#Call to an undefined method Pest\\PendingCalls\\TestCall::artisan\(\)#'
+        - '#Access to an undefined property Pest\\Mixins\\Expectation<[^>]+>::\$not#'

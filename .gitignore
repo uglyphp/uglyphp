@@ -1,0 +1,31 @@
+# Dependencies
+/vendor
+/node_modules
+
+# Build & analysis artifacts
+/build
+.phpunit.result.cache
+.phpunit.cache
+.phpstan.cache
+
+# Lock files — omitted for a library so consumers resolve their own versions
+composer.lock
+package-lock.json
+
+# VitePress build output and cache
+docs/.vitepress/dist
+docs/.vitepress/cache
+
+# Editor, tooling & OS
+.idea
+.vscode
+.fleet
+.claude
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local environment overrides
+.env
+.env.*
+!.env.example
