@@ -1,0 +1,30 @@
+{
+  "name": "uglyphp",
+  "version": "0.1.0",
+  "description": "Vite plugin for UglyPHP — runs the Artisan build so the compiled stylesheet flows through Vite.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://uglyphp.dev/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/uglyphp/uglyphp.git",
+    "directory": "vite"
+  },
+  "keywords": [
+    "vite-plugin",
+    "laravel",
+    "uglyphp",
+    "css"
+  ],
+  "exports": {
+    ".": "./uglyphp.js",
+    "./vite": "./uglyphp.js"
+  },
+  "main": "./uglyphp.js",
+  "files": [
+    "uglyphp.js"
+  ],
+  "peerDependencies": {
+    "vite": "^5.0.0 || ^6.0.0 || ^7.0.0"
+  }
+}

@@ -1,0 +1,59 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use UglyPHP\Style;
+use UglyPHP\Support\DesignSystem;
+
+/**
+ * Your application's design system.
+ *
+ * Extends UglyPHP's DesignSystem, which provides the layout plumbing
+ * (container, grid, stack, row, section, type helpers). Add your brand here:
+ * colors, shadows, component surfaces, and any composite styles your views use.
+ */
+final class AppDesign extends DesignSystem
+{
+    // Your palette. Name them, then use them below.
+    public const BRAND = '#6d4aff';
+
+    public const INK = '#111827';
+
+    public const PAPER = '#ffffff';
+
+    /**
+     * Example brand surface: a card with your radius and border.
+     * Delete or reshape freely.
+     */
+    public function card(): Style
+    {
+        return $this->make()
+            ->background(self::PAPER)
+            ->color(self::INK)
+            ->rounded(14)
+            ->padding(24)
+            ->border('1px solid #e5e7eb');
+    }
+
+    /**
+     * Example brand button. Components can also be used directly via
+     * <x-ugly-button> — this is for bespoke buttons.
+     */
+    public function button(): Style
+    {
+        return $this->make()
+            ->display('inline-flex')
+            ->alignItems('center')
+            ->justifyContent('center')
+            ->background(self::BRAND)
+            ->color('#ffffff')
+            ->rounded(10)
+            ->paddingX(18)
+            ->paddingY(11)
+            ->fontWeight(600)
+            ->cursor('pointer')
+            ->border('0');
+    }
+}

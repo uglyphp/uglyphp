@@ -97,9 +97,10 @@ Write the collected stylesheet to a file:
 php artisan ugly:compile --output=public/build/ugly.css
 ```
 
-With no `--output` it prints to stdout. Note that at this stage the command emits
-whatever was registered during its own boot; scanning your templates to build a
-full app stylesheet from the CLI is [planned](roadmap).
+With no `--output` it prints to stdout. This command emits whatever was
+registered during its own boot. To build a full application stylesheet from the
+CLI — by running your registered style sources — use
+[`ugly:build`](build), which is the complete build entry point.
 
 ## Blade: the `@ugly` directive
 
@@ -162,12 +163,11 @@ class Meter extends Component
 `Style::variable()`, so injection attempts are rejected. You can also build a
 declaration string directly with `UglyPHP\Livewire\CssVariables::make([...])`.
 
-## What does not exist yet
+## Building a full stylesheet
 
-The following are **planned** and not implemented (see [Roadmap](roadmap)):
-
-- Template scanning so `ugly:compile` can build a full app stylesheet offline
-- Design tokens, themes, and recipes ([Roadmap](roadmap))
+To compile your whole application's CSS into one file from the CLI, register
+**style sources** and run `ugly:build` — see [Building a stylesheet](build). A
+bundled Vite plugin wires the build into your normal front-end pipeline.
 
 > **Long-lived workers (Octane/queues).** The registry is a singleton for the
 > lifetime of the process. In Octane or long-running workers it will accumulate

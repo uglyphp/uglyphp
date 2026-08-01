@@ -55,28 +55,61 @@ $button->compile();   // the scoped CSS
 }
 ```
 
-## What UglyPHP is — and isn't
+Or reach for a predesigned component and customize it by subclassing:
 
-UglyPHP is a typed, zero-runtime design-system **engine**: it turns a PHP style
-definition into a deterministic class name and scoped CSS, collects the styles a
-request uses into one deduplicated stylesheet, brings them into your templates
-through a Blade directive and component, and layers design tokens, themes, and
-recipes on top. It is **not** a prebuilt UI component library or a Tailwind
-replacement — it ships no ready-made buttons or cards; you compose your own.
+```blade
+<x-ugly-button tone="danger" size="lg">Delete</x-ugly-button>
+```
+
+```php
+use UglyPHP\Components\Button;
+use UglyPHP\Style;
+
+final class BrandButton extends Button
+{
+    protected function base(Style $style): void
+    {
+        parent::base($style);   // inherit the shipped design
+        $style->rounded(999);   // override what you want
+    }
+}
+```
+
+Then compile every style your application uses into one file:
+
+```bash
+php artisan ugly:build
+```
+
+## What UglyPHP is
+
+UglyPHP is a typed, zero-runtime design-system **engine** for Laravel. It turns a
+PHP style definition into a deterministic class name and scoped CSS, collects the
+styles you use into one deduplicated stylesheet, and brings them into your
+templates through a Blade directive and component. On top of the engine it adds a
+full design-system layer — design tokens, themes (dark mode and RTL), and recipes
+— and a set of predesigned components you customize by inheritance.
 
 The name is deliberately ironic. UglyPHP is not about writing bad PHP; it's about
 staying in PHP while shipping clean, scoped, predictable CSS.
 
-## Development status
+## What you get
 
-UglyPHP is early but real. The engine and design-system layer — fluent styles,
-deterministic hashing, scoped class names, states, responsive rules, CSS
-compilation, a config-driven class-name generator, a per-request style registry, a
-stylesheet compiler (`ugly:compile`), a Blade directive and component, an optional
-Livewire helper, and design tokens, themes (dark/RTL), and recipes — are
-implemented and tested. The remaining front-end tooling (Vite integration,
-build/watch commands, debug mode) is on the [roadmap](/guide/roadmap) and clearly
-marked as future work.
+- **Fluent, typed styles** — describe appearance in PHP with full type safety and
+  editor autocompletion ([Styles](/guide/styles)).
+- **Deterministic, scoped class names** — the same style always produces the same
+  content-hashed class and one CSS rule ([How compilation works](/guide/compilation)).
+- **States and responsive rules** — hover, focus, pseudo-elements, and media
+  queries ([States](/guide/states), [Responsive](/guide/responsive)).
+- **A design-system layer** — tokens, themes, and recipes keep values and variants
+  consistent ([Tokens](/guide/tokens), [Themes](/guide/themes), [Recipes](/guide/recipes)).
+- **Predesigned components** — `<x-ugly-button>`, `<x-ugly-modal>`, and more, each
+  a class you subclass to override its design ([Components](/guide/components)).
+- **A command-line build** — register style sources and compile your whole
+  application's CSS into one file, with `ugly:build`, `ugly:watch`, and a Vite
+  plugin ([Building a stylesheet](/guide/build)).
+- **Laravel-native integration** — a Blade directive, a component, and an optional
+  Livewire helper ([Laravel integration](/guide/laravel)).
 
 ## Requirements
 

@@ -69,6 +69,13 @@ export default defineConfig({
           ],
         },
         {
+          text: 'UI kit',
+          collapsed: false,
+          items: [
+            { text: 'Components', link: '/guide/components' },
+          ],
+        },
+        {
           text: 'Under the hood',
           collapsed: false,
           items: [
@@ -81,6 +88,8 @@ export default defineConfig({
           collapsed: false,
           items: [
             { text: 'Laravel integration', link: '/guide/laravel' },
+            { text: 'The blueprint', link: '/guide/blueprint' },
+            { text: 'Building a stylesheet', link: '/guide/build' },
           ],
         },
         {

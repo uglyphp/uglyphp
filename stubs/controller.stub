@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use {{ designNamespace }}\AppDesign;
+use Illuminate\Contracts\View\View;
+
+/**
+ * Example page controller following the UglyPHP blueprint: build the page's data
+ * and its styles here, then pass a view-model to a logic-free Blade view.
+ */
+final class HomeController
+{
+    public function __invoke(AppDesign $design): View
+    {
+        return view('home', [
+            'title' => 'Home',
+            'st' => [
+                'section' => $design->raw()->paddingY(96),
+                'container' => $design->raw()->width('100%')->property('max-width', '1200px')->property('margin-inline', 'auto')->paddingX(24),
+                'card' => $design->card(),
+                'button' => $design->button(),
+            ],
+        ]);
+    }
+}

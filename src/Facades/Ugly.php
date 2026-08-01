@@ -12,6 +12,7 @@ use UglyPHP\StyleFactory;
 /**
  * @method static Style make()
  * @method static StyleRegistry registry()
+ * @method static void sources(array<int, callable|string> $sources)
  *
  * @see StyleFactory
  */

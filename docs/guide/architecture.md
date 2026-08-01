@@ -20,7 +20,45 @@ pipeline described in [How compilation works](compilation).
 | `UglyPHP\Support\MediaQueryValidator` | Validates media query conditions. |
 | `UglyPHP\Exceptions\InvalidCssProperty` | Thrown for an invalid property name. |
 | `UglyPHP\Exceptions\InvalidCssValue` | Thrown for an unsafe value. |
-| `UglyPHP\UglyPHPServiceProvider` | Merges and publishes package configuration. |
+| `UglyPHP\UglyPHPServiceProvider` | Merges and publishes config; binds the engine into the container; registers the directive, components, and commands. |
+
+### Collection and build
+
+| Class | Responsibility |
+| --- | --- |
+| `UglyPHP\StyleFactory` | Container-aware entry point. Builds styles wired with config and the request registry; registers style sources. |
+| `UglyPHP\Registry\StyleRegistry` | Per-request collection of used styles, keyed by content hash so identical styles collapse to one entry. |
+| `UglyPHP\Compilation\StylesheetCompiler` | Aggregates the registry into one stylesheet; writes it to a file. |
+| `UglyPHP\Registry\StyleSourceCollector` | Runs the registered style sources into the registry so a full build can be produced offline. |
+| `UglyPHP\Contracts\StyleSource` | A class that builds and registers styles for the build to collect. |
+| `UglyPHP\Console\BuildStylesheetCommand` | `ugly:build` — runs the sources and compiles them to one file. |
+| `UglyPHP\Console\WatchStylesheetCommand` | `ugly:watch` — rebuilds when watched paths change. |
+| `UglyPHP\Console\CompileStylesheetCommand` | `ugly:compile` — compiles whatever is already in the registry. |
+
+### Components
+
+| Class | Responsibility |
+| --- | --- |
+| `UglyPHP\Components\UglyComponent` | Base class for predesigned components. Turns `base()`/`variants()` seams into a resolved, registered `Style`; the inherit-and-override surface. |
+| `UglyPHP\Components\Button` … `Alert` | The shipped components, each overriding the base seams. |
+| `UglyPHP\Components\ComponentStyleSource` | Enumerates every component and variant so the build collects the whole kit. |
+
+### Laravel integration
+
+| Class | Responsibility |
+| --- | --- |
+| `UglyPHP\Facades\Ugly` | Facade over `StyleFactory` (`make()`, `registry()`, `sources()`). |
+| `UglyPHP\Blade\BladeStyleDirective` | Runtime target for `@ugly(...)`. |
+| `UglyPHP\View\Components\StyleComponent` | The `<x-ugly-style>` component. |
+| `UglyPHP\Livewire\HasCssVariables` | Optional trait driving CSS custom properties from component state. |
+
+### Design system
+
+| Class | Responsibility |
+| --- | --- |
+| `UglyPHP\Tokens\TokenSet` | Resolves dotted token keys to literal values. |
+| `UglyPHP\Tokens\ThemeManager` / `Theme` | Registered themes and their dark/RTL token sets. |
+| `UglyPHP\Recipes\Recipe` | Base-plus-variants builder that resolves to a `Style`. |
 
 ## How they fit together
 
@@ -45,10 +83,12 @@ there is no container wiring required for the engine itself.
   compilation reproducible.
 - **Validation happens at call time.** Invalid input throws where you set it, not
   at compile time — failures point at the offending builder call.
-- **`ClassNameGenerator` is configurable by construction only.** Its `prefix`
-  and `hashLength` are constructor parameters, but `Style` always builds it with
-  the defaults (`ugly-`, `12`). The published config is not yet connected — see
-  the [roadmap](roadmap).
+- **`ClassNameGenerator` is configurable by construction.** Its `prefix` and
+  `hashLength` are constructor parameters. The pure `Style::make()` path builds it
+  with the defaults (`ugly-`, `12`), while styles built through the container
+  (`StyleFactory` / `Style::configured()`) receive a generator wired from
+  `class_prefix` and `hash_length` in `config/uglyphp.php` — see
+  [Laravel integration](laravel).
 
 ## Related
 

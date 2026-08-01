@@ -1,0 +1,21 @@
+{{-- Logic-free view: iterate the controller's view-model, style with @ugly. --}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ $title }}</title>
+    <link rel="stylesheet" href="{{ asset('css/ugly.css') }}">
+</head>
+<body>
+    <section class="@ugly($st['section'])">
+        <div class="@ugly($st['container'])">
+            <div class="@ugly($st['card'])">
+                <h1>Styled entirely by UglyPHP.</h1>
+                <p>Edit AppDesign to make it yours, then run <code>php artisan ugly:build</code>.</p>
+                <button class="@ugly($st['button'])">Get started</button>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

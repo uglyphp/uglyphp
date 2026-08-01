@@ -1,11 +1,30 @@
 {
   "name": "uglyphp/uglyphp",
-  "description": "A PHP-first styling engine for Laravel.",
+  "description": "A typed, zero-runtime design-system engine for Laravel.",
   "type": "library",
-  "authors": [
-    { "name": "Sief Hesham", "email": "backend.sief@gmail.com" }
-  ],
   "license": "MIT",
+  "homepage": "https://uglyphp.dev/",
+  "keywords": [
+    "laravel",
+    "css",
+    "styling",
+    "design-system",
+    "design-tokens",
+    "blade",
+    "livewire"
+  ],
+  "authors": [
+    {
+      "name": "Sief Hesham",
+      "email": "backend.sief@gmail.com",
+      "homepage": "https://uglyphp.dev/"
+    }
+  ],
+  "support": {
+    "docs": "https://uglyphp.dev/",
+    "source": "https://github.com/uglyphp/uglyphp",
+    "issues": "https://github.com/uglyphp/uglyphp/issues"
+  },
   "require": {
     "php": "^8.3",
     "illuminate/contracts": "^12.0|^13.0",
